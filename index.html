@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zachary Adams</title>
+<meta name="claude:search" content="A personal portfolio website for a meteorology postgraduate working on machine learning for weather forecasting. A fixed left column holds the name, tagline, section links and social icons; the right column scrolls through a first-person About, research projects, experience and education with skill chips. Dark slate with a sky-blue accent, like a developer or researcher portfolio.">
+<meta name="description" content="Zachary Adams: meteorology postgraduate at the University of Reading, building machine learning that corrects weather forecasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<aside>
+  <h1>Zachary<br>Adams</h1>
+  <p class="role">MSc Meteorology @ Reading, 2027</p>
+  <p class="tag">Building machine learning that corrects weather forecasts, and testing forecast claims honestly.</p>
+  <nav aria-label="Sections">
+    <a href="#about" class="on">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+  </nav>
+  <div class="social">
+    <a href="https://github.com/zadams03" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    <a href="https://www.linkedin.com/in/zachary-adams-583858233" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    <a href="mailto:zacharyadams03@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+  </div>
+</aside>
+
+<main>
+  <section id="about" class="about">
+    <h2>About</h2>
+    <figure class="photo"><img src="photo.jpg" alt="Zachary Adams on the Tour du Mont Blanc, with glaciers and granite peaks behind" width="960" height="1200"><figcaption>On the Tour du Mont Blanc.</figcaption></figure>
+    <p><b>Hi, I'm Zac.</b> I'm a meteorology postgraduate at the University of Reading. I came to weather through physics at Warwick, and I've spent this year building machine learning models that learn where weather models keep going wrong, and correct them. I like testing ideas properly: writing down the rules before looking at the answer, and saying so when something fails.</p>
+    <p>Lately I've been learning how to use LLMs to explore and implement ideas faster. <a href="#mlwx">MLwx</a> and <a href="#buoy">Powder Buoy</a> are where that has led so far: one now issues live forecasts at 49 airports, the other put a popular skiers' rule to a sealed test.</p>
+    <p>Away from a screen I'm usually outside. I've run two ultramarathons, played for the university First XV, spent a year living abroad after graduating, and hiked the Tour du Mont Blanc and sections of the GDT. If a forecast says the mountains will be clear, I'd rather go and check.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="item" id="mlwx">
+      <span class="when">2026 – NOW</span>
+      <div>
+        <h3>MLwx: correcting GFS at airports</h3>
+        <p>Per-airport LightGBM corrections for GFS 2 m temperature, learned from past forecasts and METAR observations with one recipe across four continents. Every claim is pre-registered and judged once on held-out years.</p>
+        <p class="big">At 6 of 6 unseen airports it beat raw GFS in both test years, with <strong>8–33% lower hourly error</strong>. Lower error than ECMWF IFS at 12 of 12 airports; mixed against AIFS.</p>
+        <div class="links"><a href="https://github.com/zadams03/MLwx">Code ↗</a><a href="https://zadams03.github.io/MLwx-live/">Live forecasts ↗</a></div>
+        <ul class="chips"><li>Python</li><li>LightGBM</li><li>GFS / GRIB2</li><li>Verification</li></ul>
+      </div>
+    </article>
+    <article class="item" id="buoy">
+      <span class="when">2026</span>
+      <div>
+        <h3>Powder Buoy: does a Hawaiian buoy predict Utah snow?</h3>
+        <p>Utah skiers say a wave-height spike at a buoy near Hawaii means a Wasatch storm two weeks later. I fixed the rule and pass mark in advance, sealed 6 of 22 winters, and ran it once, with SNOTEL snow data and an MJO mechanism check.</p>
+        <p class="big">Storm odds after a "pop": <strong>68% vs a 63% base rate</strong>. Short of the bar, so the folklore fails.</p>
+        <div class="links"><a href="https://github.com/zadams03/powder-buoy">Code and write-up ↗</a></div>
+        <ul class="chips"><li>Python</li><li>NDBC</li><li>SNOTEL</li><li>MJO</li><li>Hypothesis testing</li></ul>
+      </div>
+    </article>
+    <article class="item">
+      <span class="when">2026</span>
+      <div>
+        <h3>wx-verify: how good are GFS and ECMWF in the mountains?</h3>
+        <p>Verification of GFS and ECMWF IFS against ERA5 over Europe and western North America, with bias, RMSE, ACC and ETS out to 240 h. ECMWF's 2 m temperature edge over Western Europe largely disappears in the Alps.</p>
+        <div class="links"><a href="https://github.com/zadams03/wx-verify">Code ↗</a><a href="https://wx-verify-uvv947uunr9zlvzg6bp5mx.streamlit.app/">Dashboard ↗</a></div>
+        <ul class="chips"><li>Python</li><li>xarray</li><li>ERA5</li><li>Streamlit</li></ul>
+      </div>
+    </article>
+    <article class="item">
+      <span class="when">2026 – NOW</span>
+      <div>
+        <h3>Weather derivatives trading system</h3>
+        <p>An end-to-end pipeline turning ensemble forecasts into calibrated probabilities, signals and paper trades. Backtested over 200+ historical trades with fee-adjusted execution.</p>
+        <ul class="chips"><li>Python</li><li>PostgreSQL</li><li>Ensembles</li><li>Calibration</li></ul>
+      </div>
+    </article>
+    <a class="more" href="https://github.com/zadams03">All projects on GitHub ↗</a>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <article class="item">
+      <span class="when">JAN – MAR 2026</span>
+      <div>
+        <h3>Sales Trader, Oil Derivatives <span class="at">· Onyx Capital Group</span></h3>
+        <p>Covered naphtha and gasoline derivatives in London, handling execution for trade houses and following global flows and market structure daily.</p>
+        <ul class="chips"><li>Energy markets</li><li>Execution</li></ul>
+      </div>
+    </article>
+    <article class="item">
+      <span class="when">OCT – DEC 2025</span>
+      <div>
+        <h3>Research Analyst Intern <span class="at">· Gemsstock</span></h3>
+        <p>Macro and cross-asset research across 25 economies for portfolio managers. Built Python reporting tools now used by 75% of the firm.</p>
+        <ul class="chips"><li>Python</li><li>Macro research</li><li>Automation</li></ul>
+      </div>
+    </article>
+    <a class="more" href="https://github.com/zadams03/Resume/raw/main/Zachary%20Adams%20CV.pdf">View full CV ↗</a>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article class="item">
+      <span class="when">2026 – 2027</span>
+      <div><h3>MSc Applied Meteorology and Climate <span class="at">· University of Reading</span></h3></div>
+    </article>
+    <article class="item">
+      <span class="when">2021 – 2024</span>
+      <div>
+        <h3>BSc Physics (Hons), 2:1 <span class="at">· University of Warwick</span></h3>
+        <p>First-class dissertation on dielectric spectroscopy of water confined in nanometre pores. I found an anomalous result near a phase transition and built a model for it; later students adopted the method.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer>Written by hand in HTML and CSS, hosted on GitHub Pages.</footer>
+</main>
+</div>
+<script>
+{
+  const links=[...document.querySelectorAll('nav a')];
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
